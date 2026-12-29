@@ -41,20 +41,37 @@ class Projectile:
         return portee
 
 
-# Creation de l'objet
-balle = Projectile(20, 45, 9.81)
-
-# Simulation numerique
-dt = 0.001
-
-portee = balle.simuler(dt)
+# Parametres du probleme
+v0 = 20
+theta = 45
+g = 9.81
 
 # Calcul theorique
-portee_theorique = (20**2 * math.sin(math.radians(90))) / 9.81
+portee_theorique = (v0**2 * math.sin(math.radians(2 * theta))) / g
 
-# Affichage des resultats
-print("Portee numerique :", round(portee, 4), "m")
+temps_vol = (2 * v0 * math.sin(math.radians(theta))) / g
 
+print("Temps de vol theorique :", round(temps_vol, 4), "s")
 print("Portee theorique :", round(portee_theorique, 4), "m")
 
-print("Erreur :", round(abs(portee - portee_theorique), 6), "m")
+
+# Etude de l'influence du pas de temps
+pas_de_temps = [0.1, 0.01, 0.001, 0.0001]
+
+print("\nInfluence du pas de temps :")
+print("---------------------------------------------")
+print("dt (s)       Portee (m)       Erreur (m)")
+print("---------------------------------------------")
+
+for dt in pas_de_temps:
+
+    balle = Projectile(v0, theta, g)
+
+    portee = balle.simuler(dt)
+
+    erreur = abs(portee - portee_theorique)
+
+    print(dt, "       ", round(portee, 5),
+          "       ", round(erreur, 6))
+
+print("---------------------------------------------")
